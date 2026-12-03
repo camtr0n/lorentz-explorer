@@ -2,37 +2,28 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#161329"><title>Flash Runner · Interval Arcade</title>
-  <link rel="stylesheet" href="style.css?v=flash-runner-1">
+  <meta name="theme-color" content="#142e38"><title>One trip, two clocks · Lorentz Explorer</title>
+  <link rel="stylesheet" href="style.css?v=trip1">
 </head>
 <body>
-<header><div class="brand"><span aria-hidden="true">✧</span> INTERVAL ARCADE</div><button id="audio" aria-pressed="false">Sound off</button></header>
+<header><div class="brand"><b>✦</b> Lorentz Explorer</div><span>Spacetime intervals</span></header>
 <main>
-  <div class="title"><div><small>LORENTZ EXPLORER</small><h1>Flash Runner<span>✦</span></h1></div><div class="progress" id="progress" aria-label="Beacon progress"></div></div>
-  <p class="brief" id="brief"></p>
-  <section class="deck" aria-label="Flight deck">
-    <article class="cockpit">
-      <div class="panel-head"><h2>Flight deck</h2><span id="stage"></span></div>
-      <div class="scene" id="scene">
-        <canvas id="flight" aria-label="Flight course with a movable landing marker and a pulsing beacon gate"></canvas>
-        <div class="scene-hud"><span>EARTH CLOCK <b id="clock">0.0 s</b></span><span>SHIP CLOCK <b id="proper">0.0 s</b></span></div>
-        <div id="feedback" aria-live="polite"></div>
-      </div>
-      <div class="controls">
-        <div class="throttle"><label for="speed">Throttle <output id="speedval"></output></label><input id="speed" type="range" min="0" max="99" value="32"><div class="scale"><span>REST</span><span>LIGHT SPEED</span></div></div>
-        <button id="launch"></button>
-      </div>
-      <div class="hint" id="hint"></div>
+  <h1>One trip, two clocks.</h1>
+  <p class="intro">A ship passes two stations at 0.60c. Earth’s synchronized station clocks put the crossings <strong>5 seconds apart</strong>. The stopwatch aboard the ship ticks <strong>4 seconds</strong>. Replay the crossings from Earth, then ride aboard the ship to see why both measurements fit.</p>
+  <section class="instrument" aria-label="Observer controls">
+    <div class="observer"><h2>Whose measurements?</h2><div class="presets" aria-label="Choose an observer"><button data-speed="0">Earth</button><button data-speed="60">Aboard the ship</button><button data-speed="90">Overtaking ship</button></div></div>
+    <div class="boost"><label for="speed">Observer speed relative to Earth <output id="velocity"></output></label><input type="range" min="0" max="99" value="0" id="speed"><div class="scale"><span>At rest</span><span>0.99c</span></div></div>
+  </section>
+  <section class="account"><div><h2>One interval, in every frame</h2><p>Subtract squared distance (light-seconds) from squared time (seconds), using c = 1.</p></div><div id="equation" aria-label="Interval calculation"></div></section>
+  <section class="views">
+    <article><div class="panel-title"><h2>The crossings</h2><span id="frame"></span></div>
+      <canvas id="flight" aria-label="Flight replay with the ship, departure station A, arrival station B, and a ruler between the two crossing locations"></canvas>
+      <div class="transport"><button id="replay">▶ Replay trip</button><label for="time">Ship stopwatch <output id="watch"></output></label><input id="time" type="range" min="0" max="400" value="400" aria-label="Scrub the trip by ship stopwatch time"></div>
+      <p class="caption" id="story"></p>
     </article>
-    <article class="chart"><div class="panel-head"><h2>Spacetime map</h2><button id="grid" aria-pressed="true">Grid on</button></div>
-      <canvas id="plot" aria-label="Live spacetime diagram showing the ship’s time and space axes, beacon, light ray and ship position"></canvas>
-      <div class="legend"><span>Earth</span><span>Ship</span><span>Light</span></div>
-      <p class="caption" id="caption"></p>
+    <article><div class="panel-title"><h2>The same crossings on a map</h2></div><canvas id="plot" aria-label="Spacetime diagram in the chosen frame. Horizontal distance and vertical time locate the same two crossings."></canvas>
+      <p class="caption">A is the first crossing. B is the second. Change observer and follow B along the gold curve. Every point on it gives the same four seconds aboard the ship.</p>
     </article>
   </section>
-  <details id="lab"><summary>Inside the physics <span>Compare both observers</span></summary>
-    <label>Event pair <select id="pair"><option value="mission">Current beacon</option><option value="light">Light pulse</option><option value="sync">Synchronized flashes</option></select></label>
-    <p id="desc"></p><div class="cards"><div><h3>Earth observer</h3><p id="earth"></p></div><div><h3>Ship observer</h3><p id="ship"></p></div><div><h3>Invariant interval</h3><p id="interval"></p></div></div>
-    <p>The pink time axis follows your ship. Its space axis joins events the crew calls simultaneous. As you boost, both tilt toward the light ray. The gold curve connects events with the same squared interval from launch, Δs² = (cΔt)² − Δx². Distance is measured in light-seconds (ls).</p>
-  </details>
-</main><script src="sim.js?v=flash-runner-1"></script></body></html>
+  <details><summary>Why do the axes tilt?</summary><p>The horizontal axis joins events this observer calls simultaneous. The vertical axis follows an object at rest for this observer. The faint teal axes belong to Earth. As you change observer, Earth’s axes tilt toward the dashed light line. This change of coordinates is a hyperbolic rotation. The gold curve traces the possible coordinates of crossing B as the observer varies.</p></details>
+</main><script src="sim.js?v=trip1"></script></body></html>
